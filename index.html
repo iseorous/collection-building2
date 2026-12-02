@@ -123,12 +123,12 @@ h3{font-size:clamp(18px,1.6vw,22px);font-weight:600;line-height:1.35}
 .topic{font-size:clamp(19px,1.9vw,26px);line-height:1.6;max-width:36em;margin-top:28px}
 /* claim */
 .claim{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:28px}
-.claim .pane{position:relative;border-radius:20px;overflow:hidden;min-height:300px;padding:22px}
+.claim .pane{position:relative;border-radius:20px;overflow:hidden;min-height:320px;padding:22px}
 .pane.eff{background:var(--sand)}
 .pane.val{background:var(--night);color:var(--nink)}
 .pane .lab{position:relative;z-index:2;font-size:clamp(22px,2.4vw,34px);font-weight:600;line-height:1.2}
 .pane .lab small{display:block;font-size:15px;font-weight:400;opacity:.7;margin-top:6px}
-.slats{position:absolute;inset:auto 22px 22px 22px;height:58%;display:grid;grid-template-columns:repeat(16,1fr);gap:5px}
+.slats{position:absolute;inset:auto 22px 22px 22px;height:44%;display:grid;grid-template-columns:repeat(16,1fr);gap:5px}
 .slats i{background:var(--soft);border-radius:3px;animation:slat 3.2s ease-in-out infinite}
 @keyframes slat{50%{transform:scaleY(.55)}}
 .pane.val canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -184,6 +184,7 @@ h3{font-size:clamp(18px,1.6vw,22px);font-weight:600;line-height:1.35}
 .mine{display:grid;gap:0;margin-top:22px;border-top:1px solid var(--line)}
 .mine p{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:16px}
 .mine b{font-weight:400;color:var(--mute);font-size:14px}
+.mine.wide p{grid-template-columns:9em minmax(0,1fr)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:18px}
 .chips b{font-weight:500;font-size:16px;padding:6px 14px;border-radius:99px;border:1px solid var(--ink);opacity:.35;transition:opacity .5s,background .5s,color .5s}
 .chips i{font-style:normal;color:var(--mute)}
@@ -207,6 +208,9 @@ h3{font-size:clamp(18px,1.6vw,22px);font-weight:600;line-height:1.35}
 .trio p{border-top:2px solid var(--ink);padding-top:12px;font-size:16px;color:var(--body)}
 .trio b{display:block;font-size:22px;margin-bottom:4px}
 .trio .c1{color:var(--acc)}.trio .c2{color:var(--teal)}
+.biz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+.biz .card h3{font-size:clamp(18px,1.6vw,22px);margin:0}
+.biz .card p{margin-top:10px}
 /* chrome */
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:center;gap:10px;padding:12px max(6vw,16px) 16px;font-size:14px;color:var(--mute)}
 body.dark .bar{color:var(--nmute)}
@@ -219,7 +223,7 @@ body.dark .prog i{background:var(--nink)}
 body:not(.dark) .prog i{background:var(--ink)}
 .cnt{font-variant-numeric:tabular-nums;white-space:nowrap}
 .hint{white-space:nowrap}
-@media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.cards,.biz{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){
  body{font-size:16px}
  .slide{justify-content:flex-start;padding-top:28px}
@@ -234,7 +238,7 @@ body:not(.dark) .prog i{background:var(--ink)}
  .mine p{grid-template-columns:5.5em minmax(0,1fr)}
  .hy{--fx:0%!important;--fr:0deg!important}
  .cmp{grid-template-columns:5.5em minmax(0,1fr) minmax(0,1fr)}
- .cards{grid-template-columns:minmax(0,1fr)}
+ .cards,.biz{grid-template-columns:minmax(0,1fr)}
  .th div,.asks div{grid-template-columns:minmax(0,1fr);gap:2px}
  .rings{max-width:320px}
  .hint{display:none}
@@ -423,11 +427,25 @@ body:not(.dark) .prog i{background:var(--ink)}
 <section class="slide" data-hook="claim" aria-label="중심 주장">
  <div class="wrap">
   <h2 class="rv">유형은 효율을 만들고,<br>결은 가치를 만든다</h2>
+  <p class="lead rv d1">나도 처음에는 유형으로 소통하고 판단합니다. 유형으로 시작하는 건 자연스럽고 효율적입니다. 그래서 '유형으로 시작해 결로 완성하기'가 실무 모델이 됩니다.</p>
   <div class="claim">
-   <div class="pane eff rv d1"><p class="lab">유형<small>빠르게 대략을 파악한다. 규모와 효율.</small></p><div class="slats" id="slats" aria-hidden="true"></div></div>
-   <div class="pane val rv d2"><canvas id="cVal" aria-hidden="true"></canvas><p class="lab">결<small>그 안에서 이 사람만의 차이를 읽는다. 가치와 신뢰.</small></p></div>
+   <div class="pane eff rv d2"><p class="lab"><small style="margin:0 0 4px">1단계</small>유형<small>빠르게 대략을 파악한다. 규모와 효율을 담당한다.</small></p><div class="slats" id="slats" aria-hidden="true"></div></div>
+   <div class="pane val rv d3"><canvas id="cVal" aria-hidden="true"></canvas><p class="lab"><small style="margin:0 0 4px">2단계</small>결<small>그 유형 안에서 이 사람만의 차이를 묻고 읽는다. 가치와 충성도를 담당한다.</small></p></div>
   </div>
-  <p class="lead st" data-s="1" style="color:var(--ink);max-width:46em">초개인화는 더 작은 유형을 만드는 것이 아니라, 유형 너머의 결을 읽는 것이어야 합니다. 결은 데이터만으로는 보이지 않고, 섬세하게 보고 세심하게 소통할 때 드러납니다.</p>
+  <p class="lead st" data-s="1" style="color:var(--ink);max-width:46em">기업에게 '유형을 버려라'가 아니라 <b>'유형 다음에 무엇을 해야 하는가'</b>를 알려주는 연구입니다.</p>
+ </div>
+</section>
+
+<section class="slide" data-hook="hyper" aria-label="초개인화의 함정">
+ <div class="wrap split">
+  <div style="align-self:center">
+   <h2 class="rv">초개인화의 함정</h2>
+   <p class="lead rv d1">지금의 초개인화는 대부분 데이터로 사람을 더 잘게 쪼갠 유형으로 읽습니다. 10개였던 유형이 1만 개가 됐을 뿐, 여전히 상자입니다.</p>
+   <div class="mine wide rv d2" style="max-width:34em"><p><b>데이터가 아는 것</b>그 사람이 무엇을 했는지 (행동)</p><p><b>데이터가 모르는 것</b>그게 그 사람에게 무슨 의미인지 (결)</p></div>
+   <p class="small rv d3" style="margin-top:12px">같은 제품을 산 두 사람도, 그 이유와 느낌은 완전히 다를 수 있습니다.</p>
+   <p class="bigline st" data-s="1" style="margin-top:24px;font-size:clamp(20px,2vw,28px)">초개인화는 더 작은 유형을 만드는 것이 아니라, 유형 너머의 결을 읽는 것이어야 한다. 결은 데이터만으로는 보이지 않고, 섬세하게 보고 세심하게 소통할 때 드러난다.</p>
+  </div>
+  <div class="figbox rv d1"><div class="fig" style="background:var(--sand);border-radius:20px;overflow:hidden"><canvas id="cHyper" aria-label="상자 10개가 100개, 1000개, 1만 개로 잘게 나뉘지만 여전히 상자이고, 마지막에 한 칸에서 결 무늬가 상자 밖으로 번지는 그림"></canvas></div><p class="cap" id="hyCap" style="color:var(--mute)">유형 10개</p></div>
  </div>
 </section>
 
@@ -482,11 +500,26 @@ body:not(.dark) .prog i{background:var(--ink)}
  <div class="wrap">
   <h2 class="rv">기대하는 기여</h2>
   <div class="contrib">
-   <div class="rv d1"><h3>이론</h3><p>바르트의 신화를 AI 시대의 '평균의 신화'로 확장하고, '결'과 이를 읽는 '섬세함'을 개념화한다.</p></div>
-   <div class="rv d2"><h3>실무</h3><p>유형으로 시작해 결로 완성하는 소통 원칙을 제시한다. 장면으로 묻기, 차이로 묻기, 기호 겹치기, 고쳐 말하기.</p></div>
-   <div class="bz rv d3"><h3 class="acc">비즈니스</h3><p>초개인화 시대에 고부가가치가 어디서 나오는지를 보여준다.</p></div>
+   <div class="rv d1"><h3>이론</h3><p>바르트의 신화를 AI 시대의 '평균의 신화'로 확장해, AI와 초개인화가 사람을 유형과 평균으로 읽는 방식을 설명하고, 그 너머의 '결'과 이를 읽는 '섬세함'을 개념화한다.</p></div>
+   <div class="rv d2"><h3>실무</h3><p>유형으로 시작해 결로 완성하는 소통 방식(장면으로 묻기, 차이로 묻기, 기호 겹치기, 고쳐 말하기)을 제시해, 진정한 초개인화를 만드는 디자인 원칙을 제안한다.</p></div>
+   <div class="bz rv d3"><h3 class="acc">비즈니스</h3><p>초개인화 시대의 고부가가치가 더 정교한 분류가 아니라 결을 읽는 데서 나온다는 것을 보여준다.</p></div>
   </div>
   <p class="bigline st" data-s="1">초개인화 시대의 고부가가치는 더 정교한 분류가 아니라, 상대의 결을 섬세하게 보고 세심하게 응답하는 데서 나온다.</p>
+ </div>
+</section>
+
+<section class="slide" aria-label="비즈니스에 주는 도움">
+ <div class="wrap">
+  <h2 class="rv">비즈니스에 주는 도움</h2>
+  <div class="biz">
+   <article class="card rv d1"><h3>AI 시대의 차별화</h3><p>모두가 같은 AI를 쓰면 결과물과 브랜드가 비슷해진다. 결은 AI가 평균으로 만들 수 없는 영역이라, 그 자체로 차별점이 된다.</p></article>
+   <article class="card rv d2"><h3>개인화의 한계를 넘는 경험</h3><p>"당신 같은 유형은 이걸 좋아해요"를 넘어, 고객이 "알고리즘이 나를 분류했다"가 아니라 "이 브랜드는 나를 알아준다"고 느끼게 한다.</p></article>
+   <article class="card rv d3"><h3>고객 유지</h3><p>나를 알아준다는 경험은 쉽게 대체되지 않는다. 고객을 얻는 것만큼 유지하는 일이 중요해진 지금, 떠나지 않을 이유가 된다.</p></article>
+   <article class="card rv d4"><h3>프리미엄의 근거</h3><p>럭셔리, 뷰티, 호스피탈리티, 컨설팅처럼 높은 가격을 받는 서비스의 본질은 '한 사람으로 대우받는 경험'이다. 결을 읽는 소통은 그 프리미엄을 설명하고 설계한다.</p></article>
+   <article class="card rv d5"><h3>오해와 재작업 비용 줄이기</h3><p>"고급스럽게", "자연스럽게"를 유형으로만 알아들으면 시안 수정이 반복된다. 결을 묻는 소통은 시간과 비용을 직접 줄인다.</p></article>
+   <article class="card rv d6"><h3>AI 서비스 설계 역량</h3><p>챗봇, 추천, 상담 AI가 사람을 유형 너머로 읽게 하려면 무엇을 물어야 하는지 설계할 사람이 필요해진다.</p></article>
+  </div>
+  <p class="small rv d6" style="margin-top:16px">『트렌드 코리아 2027』도 스펙 경쟁이 한계에 이른 시장에서 기업이 다른 방식으로 소비자를 설득해야 하며, 고객을 얻는 것만큼 유지하는 일이 중요하다고 짚었습니다.</p>
  </div>
 </section>
 
@@ -604,6 +637,22 @@ for(let i=0;i<17;i++)h+=`<path d="${ln(20+i*25,i*.18)}" fill="none" stroke="#CDB
 h+=`<path class="trace" d="${ln(220,9*.18)}" fill="none" stroke="#9A4E36" stroke-width="4" stroke-linecap="round"/>`;sv.innerHTML=h}
 const cGr=document.getElementById('cGrain'),gx=cGr.getContext('2d');let gT=0;
 function drawGrainFig(dt){const[W,H]=fit(cGr);gx.setTransform(DPR,0,0,DPR,0,0);gx.clearRect(0,0,W,H);gT+=RM?0:dt*.05;contours(gx,W,H,gT+17,{cell:9,sc:.007,levels:18,lw:1.1,col:'#9A4E36',alpha:.75})}
+
+/* 초개인화: 상자는 잘게 나뉘어도 상자 */
+const cHy=document.getElementById('cHyper'),yx=cHy.getContext('2d'),hyCap=document.getElementById('hyCap');let yT=0;
+const LV=[[5,2,'유형 10개'],[10,10,'유형 100개'],[40,25,'유형 1,000개'],[125,80,'유형 10,000개']];
+const hyD={k:[3,5],ph:[1.2,4.1],amp:.25};
+function drawHyper(dt){const[W,H]=fit(cHy);yx.setTransform(DPR,0,0,DPR,0,0);yx.clearRect(0,0,W,H);yT+=RM?6:dt;
+ const per=1.7,li=clamp(Math.floor(yT/per),0,3),f=clamp((yT-li*per)/.6,0,1),[c,r,lab]=LV[li];
+ const pad=18,gw=W-pad*2,gh=H-pad*2;yx.strokeStyle='#2B2522';
+ if(li>0){const[pc,pr]=LV[li-1];yx.globalAlpha=1-f;yx.lineWidth=1;yx.beginPath();for(let i=0;i<=pc;i++){const x=pad+gw*i/pc;yx.moveTo(x,pad);yx.lineTo(x,pad+gh)}for(let j=0;j<=pr;j++){const y=pad+gh*j/pr;yx.moveTo(pad,y);yx.lineTo(pad+gw,y)}yx.stroke()}
+ yx.globalAlpha=li>0?f:1;yx.lineWidth=li>2?.4:li>1?.6:1;yx.beginPath();for(let i=0;i<=c;i++){const x=pad+gw*i/c;yx.moveTo(x,pad);yx.lineTo(x,pad+gh)}for(let j=0;j<=r;j++){const y=pad+gh*j/r;yx.moveTo(pad,y);yx.lineTo(pad+gw,y)}yx.stroke();yx.globalAlpha=1;
+ if(hyCap.textContent!==lab&&yT<per*4)hyCap.textContent=lab;
+ const z=clamp((yT-per*4)/1.4,0,1);if(z>0){const cx=pad+gw*(62.5/125),cy=pad+gh*(40.5/80),R=lerp(2,Math.min(W,H)*.32,ease(z));
+  yx.fillStyle='rgba(237,228,217,'+(.94*z)+')';yx.beginPath();yx.arc(cx,cy,R*1.2,0,7);yx.fill();
+  yx.strokeStyle='#9A4E36';yx.lineWidth=1.3;blob(yx,cx,cy,R,hyD.amp,hyD.k,hyD.ph,yT*.3,Math.max(1,Math.round(8*z)));
+  if(z>.7)hyCap.textContent='한 칸 안에도, 상자에 담기지 않는 결이 있다'}
+ if(yT>per*4+6)yT=0}
 /* claim panes */
 const sl=document.getElementById('slats');sl.innerHTML=[...Array(96)].map((_,i)=>`<i style="animation-delay:${((i%16)*.12+Math.floor(i/16)*.05).toFixed(2)}s"></i>`).join('');
 const cV=document.getElementById('cVal'),vx=cV.getContext('2d');let vT=0;
@@ -634,7 +683,7 @@ document.querySelectorAll('.card').forEach(c=>c.addEventListener('pointermove',e
 
 /* deck */
 const slides=[...document.querySelectorAll('.slide')],cnt=document.getElementById('cnt'),pbar=document.getElementById('pbar');let cur=-1,step=0;
-const hooks={decrypt,chain,focus,prompt,avg:()=>setAvg(0),types:()=>{tTarget=0;zTarget=0;setTimeout(()=>{if(slides[cur].dataset.hook==='types'&&step===0)tTarget=1},RM?0:1400)},vp:()=>{vpAuto=0}};
+const hooks={decrypt,chain,focus,prompt,avg:()=>setAvg(0),types:()=>{tTarget=0;zTarget=0;setTimeout(()=>{if(slides[cur].dataset.hook==='types'&&step===0)tTarget=1},RM?0:1400)},vp:()=>{vpAuto=0},hyper:()=>{yT=0}};
 const stepHooks={avg:k=>setAvg(k>=1?1:0),types:k=>{tTarget=1;zTarget=k>=2?1:0}};
 const maxStep=s=>{const h=s.dataset.hook;if(h==='avg')return 1;if(h==='types')return 2;return Math.max(0,...[...s.querySelectorAll('.st')].map(e=>+e.dataset.s))};
 function show(i,toEnd){i=clamp(i,0,slides.length-1);if(i===cur)return;if(cur>=0)slides[cur].classList.remove('on');cur=i;const s=slides[i];
@@ -658,8 +707,8 @@ show(fromHash());
 
 /* loop */
 let last=performance.now();
-function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;const h=slides[cur].dataset.hook;
- drawBg(dt);if(h==='avg')drawAvg(dt);if(h==='types')drawTypes(dt);if(h==='halftone')drawHalf(dt);if(h==='claim')drawVal(dt);if(h==='grainfig')drawGrainFig(dt);
+function loop(now){const dt=clamp((now-last)/1000,0,.05);last=now;const h=slides[cur].dataset.hook;
+ drawBg(dt);if(h==='avg')drawAvg(dt);if(h==='types')drawTypes(dt);if(h==='halftone')drawHalf(dt);if(h==='claim')drawVal(dt);if(h==='grainfig')drawGrainFig(dt);if(h==='hyper')drawHyper(dt);
  if(h==='vp'&&vpAuto>=0&&!RM){vpAuto+=dt;const r=vp.getBoundingClientRect();vpAt(r.left+r.width*(.5+.5*Math.sin(vpAuto*.7)),r.top+r.height*(.5+.35*Math.sin(vpAuto*1.3)))}
  requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
