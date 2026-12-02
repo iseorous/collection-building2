@@ -336,7 +336,7 @@ body:not(.dark) .prog i{background:var(--ink)}
    <div class="mine rv d4"><p><b>향하는 곳</b>상대</p><p><b>묻는 것</b>"어떻게 대하는 것이 가장 바람직할까?"</p><p><b>나의 이야기</b>내가 느끼는 거슬림을 상대에게 주고 싶지 않다</p></div>
    <p class="small rv d5" style="margin-top:12px">덜 하거나, 하지 않는 것도 세심함에 포함된다.</p>
   </div>
-  <div class="figbox rv d1"><div class="fig care"><canvas id="cCare" aria-label="여러 갈래의 물결이 가운데 놓인 돌을 부딪히지 않고 부드럽게 비켜 흐르는 그림"></canvas></div></div>
+  <div class="figbox rv d1"><div class="fig care"><canvas id="cCare" aria-label="모양이 조금씩 바뀌는 상대의 무늬를, 한 줄의 선이 닿지 않는 거리에서 따라 감싸는 그림"></canvas></div></div>
  </div>
 </section>
 
@@ -646,20 +646,16 @@ function drawHyper(dt){const[W,H]=fit(cHy);yx.setTransform(DPR,0,0,DPR,0,0);yx.c
   if(z>.7)hyCap.textContent='한 칸 안에도, 상자에 담기지 않는 결이 있다'}
  if(yT>per*4+6)yT=0}
 
-/* 세심함: 돌을 비켜 흐르는 물결 (원기둥 주위 퍼텐셜 흐름) */
-const cCa=document.getElementById('cCare'),kx=cCa.getContext('2d');let kT=0,kLines=null,kW=0,kH=0;
-const stone={k:[3,5],ph:[.7,2.9],amp:.18};
-function careLines(W,H){const cx=W*.5,cy=H*.5,a=Math.min(W,H)*.2,n=W<500?17:23,L=[];
- for(let i=0;i<n;i++){const y0=-H*.08+(H*1.16)*i/(n-1)-cy;if(Math.abs(y0)<2)continue;let x=-cx-20,y=y0;const pts=[[x+cx,y+cy]];
-  for(let k=0;k<1400&&x<cx+20;k++){const r2=x*x+y*y,r4=r2*r2;let u=1-a*a*(x*x-y*y)/r4,v=-2*a*a*x*y/r4;const m=Math.hypot(u,v)||1;x+=u/m*4;y+=v/m*4;pts.push([x+cx,y+cy])}
-  L.push(pts)}return{L,cx,cy,a}}
-function drawCare(dt){const[W,H]=fit(cCa);if(!kLines||W!==kW||H!==kH){kLines=careLines(W,H);kW=W;kH=H}
- kx.setTransform(DPR,0,0,DPR,0,0);kx.clearRect(0,0,W,H);kT+=RM?0:dt;
- const path=p=>{kx.beginPath();p.forEach((q,i)=>i?kx.lineTo(q[0],q[1]):kx.moveTo(q[0],q[1]))};
- kx.setLineDash([]);kx.lineWidth=1.1;kx.strokeStyle='rgba(110,92,81,.32)';kLines.L.forEach(p=>{path(p);kx.stroke()});
- kx.lineWidth=1.8;kx.strokeStyle='rgba(43,37,34,.55)';kx.setLineDash([22,70]);kx.lineDashOffset=-kT*46;kLines.L.forEach((p,i)=>{kx.lineDashOffset=-kT*46-i*37;path(p);kx.stroke()});kx.setLineDash([]);
- const{cx,cy,a}=kLines;kx.fillStyle='rgba(246,241,235,.9)';kx.beginPath();kx.arc(cx,cy,a*.66,0,7);kx.fill();
- kx.strokeStyle='#9A4E36';kx.lineWidth=1.4;blob(kx,cx,cy,a*.6,stone.amp,stone.k,stone.ph,kT*.25,6)}
+/* 세심함: 거리를 두고 감싸는 선 */
+const cCa=document.getElementById('cCare'),kx=cCa.getContext('2d');let kT=0;
+function kRad(th,t,R){const A=.17+.08*Math.sin(t*.45);return R*(1+A*(.6*Math.sin(3*th+.7+t*.55)+.4*Math.sin(5*th+2.9-t*.38)+.25*Math.sin(2*th+t*.3)))}
+function kPath(cx,cy,f){kx.beginPath();for(let i=0;i<=160;i++){const th=i/160*Math.PI*2,r=f(th);const x=cx+Math.cos(th)*r,y=cy+Math.sin(th)*r;i?kx.lineTo(x,y):kx.moveTo(x,y)}kx.closePath()}
+function drawCare(dt){const[W,H]=fit(cCa);kx.setTransform(DPR,0,0,DPR,0,0);kx.clearRect(0,0,W,H);kT+=RM?0:dt;
+ const cx=W/2,cy=H/2,R=Math.min(W,H)*.2,d=R*.42,t=kT,lag=t-.35,wr=th=>Math.max(kRad(th,lag,R)+d,kRad(th,t,R)+d*.75);
+ kx.strokeStyle='#9A4E36';kx.lineWidth=1.3;[1,.8,.6,.4,.22].forEach(k=>{kPath(cx,cy,th=>kRad(th,t,R)*k);kx.stroke()});
+ kx.setLineDash([3,7]);kx.strokeStyle='rgba(110,92,81,.55)';kx.lineWidth=1;kPath(cx,cy,th=>(kRad(th,t,R)+wr(th))/2);kx.stroke();kx.setLineDash([]);
+ kx.strokeStyle='#2B2522';kx.lineWidth=2.4;kPath(cx,cy,wr);kx.stroke();
+ kx.strokeStyle='rgba(43,37,34,.18)';kx.lineWidth=1;kPath(cx,cy,th=>wr(th)+d*.9);kx.stroke()}
 /* claim panes */
 const sl=document.getElementById('slats');sl.innerHTML=[...Array(96)].map((_,i)=>`<i style="animation-delay:${((i%16)*.12+Math.floor(i/16)*.05).toFixed(2)}s"></i>`).join('');
 const cV=document.getElementById('cVal'),vx=cV.getContext('2d');let vT=0;
