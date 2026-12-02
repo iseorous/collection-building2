@@ -662,7 +662,7 @@ function drawCare(dt){const[W,H]=fit(cCa);kx.setTransform(DPR,0,0,DPR,0,0);kx.cl
  kx.fillStyle='rgba(237,228,217,.95)';kx.beginPath();kx.arc(tg[0],tg[1],gap*.55,0,7);kx.fill();
  kx.fillStyle='#9A4E36';kx.beginPath();kx.arc(tg[0],tg[1],6,0,7);kx.fill();
  kx.strokeStyle='rgba(154,78,54,.5)';kx.lineWidth=1.2;[12,19].forEach(r=>{kx.beginPath();kx.arc(tg[0],tg[1],r+Math.sin(kT*2)*1.5,0,7);kx.stroke()});
- kx.fillStyle='#9A4E36';kx.font='500 14px "IBM Plex Sans KR",sans-serif';kx.textAlign='center';kx.fillText('상대',tg[0],tg[1]+gap*.55+18);kx.textAlign='start'}
+}
 /* claim panes */
 const sl=document.getElementById('slats');sl.innerHTML=[...Array(96)].map((_,i)=>`<i style="animation-delay:${((i%16)*.12+Math.floor(i/16)*.05).toFixed(2)}s"></i>`).join('');
 const cV=document.getElementById('cVal'),vx=cV.getContext('2d');let vT=0;
