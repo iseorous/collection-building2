@@ -195,9 +195,6 @@ h3{font-size:clamp(18px,1.6vw,22px);font-weight:600;line-height:1.35}
 .on .chips b:nth-of-type(1){animation-delay:1.2s}.on .chips b:nth-of-type(2){animation-delay:1.9s}.on .chips b:nth-of-type(3){animation-delay:2.6s}
 @keyframes chip{to{opacity:1;background:var(--ink);color:var(--paper)}}
 .care{background:var(--sand);border-radius:20px;overflow:hidden}
-.care svg{position:absolute;inset:0;width:100%;height:100%}
-.care .trace{stroke-dasharray:1400;stroke-dashoffset:1400}
-.on .care .trace{animation:trace 3.2s cubic-bezier(.6,.1,.3,1) .8s forwards}
 @keyframes trace{to{stroke-dashoffset:0}}
 .grainfig{background:var(--sand);border-radius:20px;overflow:hidden}
 .weave{font-size:clamp(36px,5.6vw,84px);line-height:1.25;letter-spacing:-.03em;margin-top:8px}
@@ -328,18 +325,18 @@ body:not(.dark) .prog i{background:var(--ink)}
  </div>
 </section>
 
-<section class="slide" aria-label="키워드 세심함">
+<section class="slide" data-hook="care" aria-label="키워드 세심함">
  <div class="wrap split">
   <div class="kw" style="align-self:center">
    <p class="sec rv">키워드 탐구 2</p>
    <h2 class="rv">세심함 <span class="en">Attentiveness</span></h2>
    <p class="role rv d1">마음의 태도</p>
-   <p class="def serif rv d2">상대방의 의도를 미리 알아차리고, 헤아리고, 그에 맞는 노력으로 완성된다</p>
+   <p class="def serif rv d2">상대방의 의도를 미리 알아차리고, 헤아리고, 그에 맞는 행동으로 완성된다.</p>
    <div class="chips rv d3"><b>알아차림</b><i>→</i><b>헤아림</b><i>→</i><b>움직임</b></div>
    <div class="mine rv d4"><p><b>향하는 곳</b>상대</p><p><b>묻는 것</b>"어떻게 대하는 것이 가장 바람직할까?"</p><p><b>나의 이야기</b>내가 느끼는 거슬림을 상대에게 주고 싶지 않다</p></div>
    <p class="small rv d5" style="margin-top:12px">덜 하거나, 하지 않는 것도 세심함에 포함된다.</p>
   </div>
-  <div class="figbox rv d1"><div class="fig care"><svg id="careSvg" viewBox="0 0 600 440" preserveAspectRatio="xMidYMid slice" aria-label="여러 겹의 결 사이로, 한 줄의 선이 결을 따라 그어지는 그림"></svg></div></div>
+  <div class="figbox rv d1"><div class="fig care"><canvas id="cCare" aria-label="여러 갈래의 물결이 가운데 놓인 돌을 부딪히지 않고 부드럽게 비켜 흐르는 그림"></canvas></div></div>
  </div>
 </section>
 
@@ -352,7 +349,7 @@ body:not(.dark) .prog i{background:var(--ink)}
    <p class="def serif rv d2">사람·사물·의미가 저마다 지닌 고유한 무늬. 평균으로 환원되지 않는 미세한 차이들이 쌓여 만들어진다.</p>
    <p class="small rv d3" style="margin-top:18px">영문 Grain은 나뭇결에서 왔다. 롤랑 바르트도 「목소리의 결(The Grain of the Voice)」에서 뜻만으로는 전해지지 않는 목소리의 고유한 질감을 '결'이라 불렀다.</p>
   </div>
-  <div class="figbox rv d1"><div class="fig grainfig"><canvas id="cGrain" aria-label="천천히 흐르는 등고선 모양의 결 무늬"></canvas></div><p class="cap" style="color:var(--mute)">미세한 차이가 쌓여 하나의 무늬가 된다</p></div>
+  <div class="figbox rv d1"><div class="fig grainfig"><canvas id="cGrain" aria-label="천천히 흐르는 등고선 모양의 결 무늬"></canvas></div></div>
  </div>
 </section>
 
@@ -630,10 +627,6 @@ function drawHalf(dt){const[W,H]=fit(cH);hx.setTransform(DPR,0,0,DPR,0,0);hx.cle
  }
 
 
-/* 세심함 svg: grain lines + one traced line */
-{const sv=document.getElementById('careSvg');let h='';const ln=(o,a)=>{let d='';for(let x=-20;x<=620;x+=10){const y=o+Math.sin(x*.012+a)*26+Math.sin(x*.031+a*2)*9;d+=(x<0?'M':'L')+x+' '+y.toFixed(1)}return d};
-for(let i=0;i<17;i++)h+=`<path d="${ln(20+i*25,i*.18)}" fill="none" stroke="#CDBFB3" stroke-width="1.2"/>`;
-h+=`<path class="trace" d="${ln(220,9*.18)}" fill="none" stroke="#9A4E36" stroke-width="4" stroke-linecap="round"/>`;sv.innerHTML=h}
 const cGr=document.getElementById('cGrain'),gx=cGr.getContext('2d');let gT=0;
 function drawGrainFig(dt){const[W,H]=fit(cGr);gx.setTransform(DPR,0,0,DPR,0,0);gx.clearRect(0,0,W,H);gT+=RM?0:dt*.05;contours(gx,W,H,gT+17,{cell:9,sc:.007,levels:18,lw:1.1,col:'#9A4E36',alpha:.75})}
 
@@ -652,6 +645,21 @@ function drawHyper(dt){const[W,H]=fit(cHy);yx.setTransform(DPR,0,0,DPR,0,0);yx.c
   yx.strokeStyle='#9A4E36';yx.lineWidth=1.3;blob(yx,cx,cy,R,hyD.amp,hyD.k,hyD.ph,yT*.3,Math.max(1,Math.round(8*z)));
   if(z>.7)hyCap.textContent='한 칸 안에도, 상자에 담기지 않는 결이 있다'}
  if(yT>per*4+6)yT=0}
+
+/* 세심함: 돌을 비켜 흐르는 물결 (원기둥 주위 퍼텐셜 흐름) */
+const cCa=document.getElementById('cCare'),kx=cCa.getContext('2d');let kT=0,kLines=null,kW=0,kH=0;
+const stone={k:[3,5],ph:[.7,2.9],amp:.18};
+function careLines(W,H){const cx=W*.5,cy=H*.5,a=Math.min(W,H)*.2,n=W<500?17:23,L=[];
+ for(let i=0;i<n;i++){const y0=-H*.08+(H*1.16)*i/(n-1)-cy;if(Math.abs(y0)<2)continue;let x=-cx-20,y=y0;const pts=[[x+cx,y+cy]];
+  for(let k=0;k<1400&&x<cx+20;k++){const r2=x*x+y*y,r4=r2*r2;let u=1-a*a*(x*x-y*y)/r4,v=-2*a*a*x*y/r4;const m=Math.hypot(u,v)||1;x+=u/m*4;y+=v/m*4;pts.push([x+cx,y+cy])}
+  L.push(pts)}return{L,cx,cy,a}}
+function drawCare(dt){const[W,H]=fit(cCa);if(!kLines||W!==kW||H!==kH){kLines=careLines(W,H);kW=W;kH=H}
+ kx.setTransform(DPR,0,0,DPR,0,0);kx.clearRect(0,0,W,H);kT+=RM?0:dt;
+ const path=p=>{kx.beginPath();p.forEach((q,i)=>i?kx.lineTo(q[0],q[1]):kx.moveTo(q[0],q[1]))};
+ kx.setLineDash([]);kx.lineWidth=1.1;kx.strokeStyle='rgba(110,92,81,.32)';kLines.L.forEach(p=>{path(p);kx.stroke()});
+ kx.lineWidth=1.8;kx.strokeStyle='rgba(43,37,34,.55)';kx.setLineDash([22,70]);kx.lineDashOffset=-kT*46;kLines.L.forEach((p,i)=>{kx.lineDashOffset=-kT*46-i*37;path(p);kx.stroke()});kx.setLineDash([]);
+ const{cx,cy,a}=kLines;kx.fillStyle='rgba(246,241,235,.9)';kx.beginPath();kx.arc(cx,cy,a*.66,0,7);kx.fill();
+ kx.strokeStyle='#9A4E36';kx.lineWidth=1.4;blob(kx,cx,cy,a*.6,stone.amp,stone.k,stone.ph,kT*.25,6)}
 /* claim panes */
 const sl=document.getElementById('slats');sl.innerHTML=[...Array(96)].map((_,i)=>`<i style="animation-delay:${((i%16)*.12+Math.floor(i/16)*.05).toFixed(2)}s"></i>`).join('');
 const cV=document.getElementById('cVal'),vx=cV.getContext('2d');let vT=0;
@@ -707,7 +715,7 @@ show(fromHash());
 /* loop */
 let last=performance.now();
 function loop(now){const dt=clamp((now-last)/1000,0,.05);last=now;const h=slides[cur].dataset.hook;
- drawBg(dt);if(h==='avg')drawAvg(dt);if(h==='types')drawTypes(dt);if(h==='halftone')drawHalf(dt);if(h==='claim')drawVal(dt);if(h==='grainfig')drawGrainFig(dt);if(h==='hyper')drawHyper(dt);
+ drawBg(dt);if(h==='avg')drawAvg(dt);if(h==='types')drawTypes(dt);if(h==='halftone')drawHalf(dt);if(h==='claim')drawVal(dt);if(h==='grainfig')drawGrainFig(dt);if(h==='hyper')drawHyper(dt);if(h==='care')drawCare(dt);
  if(h==='vp'&&vpAuto>=0&&!RM){vpAuto+=dt;const r=vp.getBoundingClientRect();vpAt(r.left+r.width*(.5+.5*Math.sin(vpAuto*.7)),r.top+r.height*(.5+.35*Math.sin(vpAuto*1.3)))}
  requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
