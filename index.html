@@ -336,7 +336,7 @@ body:not(.dark) .prog i{background:var(--ink)}
    <div class="mine rv d4"><p><b>향하는 곳</b>상대</p><p><b>묻는 것</b>"어떻게 대하는 것이 가장 바람직할까?"</p><p><b>나의 이야기</b>내가 느끼는 거슬림을 상대에게 주고 싶지 않다</p></div>
    <p class="small rv d5" style="margin-top:12px">덜 하거나, 하지 않는 것도 세심함에 포함된다.</p>
   </div>
-  <div class="figbox rv d1"><div class="fig care"><canvas id="cCare" aria-label="불규칙하게 숨 쉬는 상대의 원과, 그 리듬을 읽고 점점 박자를 맞춰 가는 나의 원, 아래에는 두 호흡의 기록이 겹쳐지는 그림"></canvas></div></div>
+  <div class="figbox rv d1"><div class="fig care"><canvas id="cCare" aria-label="격자로 놓인 짧은 선들이 천천히 움직이는 상대의 점을 향해 모두 몸을 트는 그림. 마우스를 올리면 마우스를 향한다"></canvas></div></div>
  </div>
 </section>
 
@@ -646,31 +646,23 @@ function drawHyper(dt){const[W,H]=fit(cHy);yx.setTransform(DPR,0,0,DPR,0,0);yx.c
   if(z>.7)hyCap.textContent='한 칸 안에도, 상자에 담기지 않는 결이 있다'}
  if(yT>per*4+6)yT=0}
 
-/* 세심함: 호흡 맞추기 */
-const cCa=document.getElementById('cCare'),kx=cCa.getContext('2d');let kT=0,kPo=0,kPm=1.9,kHist=[];
-const wrapA=a=>Math.atan2(Math.sin(a),Math.cos(a));
-function careReset(){kT=0;kPo=0;kPm=1.9;kHist=[]}
-function drawCare(dt){const[W,H]=fit(cCa);kx.setTransform(DPR,0,0,DPR,0,0);kx.clearRect(0,0,W,H);if(RM)dt=0;kT+=dt;const t=kT;
- const per=3.4+1.3*Math.sin(t*.21)+.7*Math.sin(t*.57);const ampO=.13+.06*Math.sin(t*.16),sy=RM?1:ease(clamp((t-1.6)/6.5,0,1));
- kPo+=dt*Math.PI*2/per;const wo=Math.PI*2/per;kPm+=dt*(lerp(Math.PI*2/2.3,wo,sy)+sy*3.2*Math.sin(kPo-.45-kPm));
- const pm=kPm,ampM=lerp(.08,ampO,sy);
- const bo=Math.sin(kPo),bm=Math.sin(pm);
- kHist.push([bo*ampO,bm*ampM]);if(kHist.length>420)kHist.shift();
- const R=Math.min(W*.15,H*.16),cy=H*.38,xo=W*.31,xm=W*.69,ro=R*(1+bo*ampO),rm=R*(1+bm*ampM);
- // 상대
- kx.fillStyle='rgba(226,177,156,.38)';kx.beginPath();kx.arc(xo,cy,ro,0,7);kx.fill();
- kx.strokeStyle='#9A4E36';kx.lineWidth=1.4;kx.beginPath();kx.arc(xo,cy,ro,0,7);kx.stroke();
- kx.lineWidth=1;kx.strokeStyle='rgba(154,78,54,.45)';[.66,.36].forEach(k=>{kx.beginPath();kx.arc(xo,cy,ro*k,0,7);kx.stroke()});
- // 나
- kx.fillStyle='rgba(246,241,235,.85)';kx.beginPath();kx.arc(xm,cy,rm,0,7);kx.fill();
- kx.strokeStyle='#2B2522';kx.lineWidth=2;kx.beginPath();kx.arc(xm,cy,rm,0,7);kx.stroke();
- kx.fillStyle='#6E5C51';kx.font='500 15px "IBM Plex Sans KR",sans-serif';kx.textAlign='center';
- kx.fillText('상대',xo,cy+R*1.25+26);kx.fillText('나',xm,cy+R*1.25+26);
- // 호흡 기록
- const y0=H*.82,hA=H*.1,x0=W*.08,x1=W*.92,n=kHist.length;
- kx.strokeStyle='rgba(110,92,81,.25)';kx.lineWidth=1;kx.beginPath();kx.moveTo(x0,y0);kx.lineTo(x1,y0);kx.stroke();
- [[0,'#9A4E36',1.6],[1,'#2B2522',1.6]].forEach(([k,c,w])=>{kx.strokeStyle=c;kx.lineWidth=w;kx.beginPath();kHist.forEach((h,i)=>{const x=x1-(n-1-i)*(x1-x0)/419,y=y0-h[k]/.2*hA;i?kx.lineTo(x,y):kx.moveTo(x,y)});kx.stroke()});
- kx.textAlign='start';kx.font='500 14px "IBM Plex Sans KR",sans-serif';kx.fillStyle='#6E5C51';kx.fillText(sy<.95?'상대의 리듬을 읽는 중':'상대의 리듬에 맞춰 숨 쉰다',x0,y0-hA-14)}
+/* 세심함: Magnet Lines (React Bits) 참고 — 모든 선이 상대를 향해 몸을 튼다 */
+const cCa=document.getElementById('cCare'),kx=cCa.getContext('2d');let kT=0,kAng=null,kKey='',kPtr=null;
+function careReset(){kT=0;kAng=null}
+cCa.addEventListener('pointermove',e=>{const r=cCa.getBoundingClientRect();kPtr=[e.clientX-r.left,e.clientY-r.top]});
+cCa.addEventListener('pointerleave',()=>{kPtr=null});
+function drawCare(dt){const[W,H]=fit(cCa);kx.setTransform(DPR,0,0,DPR,0,0);kx.clearRect(0,0,W,H);if(RM)dt=0;kT+=dt;
+ const gap=W<500?26:32,cols=Math.floor((W-gap)/gap),rows=Math.floor((H-gap)/gap),ox=(W-(cols-1)*gap)/2,oy=(H-(rows-1)*gap)/2,key=cols+'x'+rows;
+ if(kKey!==key||!kAng){kKey=key;kAng=new Float32Array(cols*rows).fill(-Math.PI/4)}
+ const auto=[W*(.5+.3*Math.sin(kT*.31)),H*(.5+.28*Math.sin(kT*.47+1.1))],tg=kPtr||auto,k=RM?1:Math.min(1,dt*5);
+ kx.lineCap='round';kx.lineWidth=2;
+ for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const x=ox+i*gap,y=oy+j*gap,id=j*cols+i;const want=Math.atan2(tg[1]-y,tg[0]-x);let a=kAng[id];a+=Math.atan2(Math.sin(want-a),Math.cos(want-a))*k;kAng[id]=a;
+  const dd=Math.hypot(tg[0]-x,tg[1]-y),near=clamp(1-dd/(Math.min(W,H)*.7),0,1),L=gap*.24;
+  kx.strokeStyle=`rgba(43,37,34,${.28+.55*near})`;kx.beginPath();kx.moveTo(x-Math.cos(a)*L,y-Math.sin(a)*L);kx.lineTo(x+Math.cos(a)*L,y+Math.sin(a)*L);kx.stroke()}
+ kx.fillStyle='rgba(237,228,217,.95)';kx.beginPath();kx.arc(tg[0],tg[1],gap*.55,0,7);kx.fill();
+ kx.fillStyle='#9A4E36';kx.beginPath();kx.arc(tg[0],tg[1],6,0,7);kx.fill();
+ kx.strokeStyle='rgba(154,78,54,.5)';kx.lineWidth=1.2;[12,19].forEach(r=>{kx.beginPath();kx.arc(tg[0],tg[1],r+Math.sin(kT*2)*1.5,0,7);kx.stroke()});
+ kx.fillStyle='#9A4E36';kx.font='500 14px "IBM Plex Sans KR",sans-serif';kx.textAlign='center';kx.fillText('상대',tg[0],tg[1]+gap*.55+18);kx.textAlign='start'}
 /* claim panes */
 const sl=document.getElementById('slats');sl.innerHTML=[...Array(96)].map((_,i)=>`<i style="animation-delay:${((i%16)*.12+Math.floor(i/16)*.05).toFixed(2)}s"></i>`).join('');
 const cV=document.getElementById('cVal'),vx=cV.getContext('2d');let vT=0;
