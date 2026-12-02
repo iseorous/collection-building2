@@ -281,7 +281,7 @@ body:not(.dark) .prog i{background:var(--ink)}
  <div class="wrap">
   <p class="sec rv">고민의 과정 1</p>
   <p class="q" id="dq" aria-label="뷰티·의료 분야에서의 AI 사전 상담은 어떻게 고객을 위한 세심함이 되는가">&nbsp;</p>
-  <p class="lead rv d4" style="margin-top:22px">현장의 문제에서 시작된 좋은 주제였지만,<br>연구 방법이 어려웠고<br>무엇보다 내 주제라는 느낌이 들지 않았습니다.</p>
+  <p class="lead rv d4" style="margin-top:22px">현장의 문제에서 시작된 좋은 주제였지만,<br>연구 방법이 어려웠고,<br>무엇보다 내 주제라는 느낌이 들지 않았습니다.</p>
  </div>
 </section>
 
@@ -655,7 +655,7 @@ function drawVal(dt){const[W,H]=fit(cV);vx.setTransform(DPR,0,0,DPR,0,0);vx.clea
 
 /* decrypt */
 const dq=document.getElementById('dq'),DQ='뷰티·의료 분야에서의 AI 사전 상담은\n어떻게 고객을 위한 세심함이 되는가';let dqTimer;
-function decrypt(){clearInterval(dqTimer);if(RM){dq.innerHTML=DQ.replace('\n','<br>');return}let f=0;const H='가나다라마바사아자차카타파하결뜻함축기호맥락';dqTimer=setInterval(()=>{f++;const done=Math.floor(f*1.3);dq.innerHTML=[...DQ].map((c,i)=>c==='\n'?'<br>':i<done||c===' '||c==='·'?c:`<span class="sc">${H[Math.floor(Math.random()*H.length)]}</span>`).join('');if(done>=DQ.length)clearInterval(dqTimer)},30)}
+function decrypt(){clearInterval(dqTimer);if(RM){dq.innerHTML=DQ.replace('\n','<br>');return}let f=0;const H='가나다라마바사아자차카타파하결뜻함축기호맥락';dqTimer=setInterval(()=>{f++;const done=Math.floor(f*.8);dq.innerHTML=[...DQ].map((c,i)=>c==='\n'?'<br>':i<done||c===' '||c==='·'?c:`<span class="sc">${H[Math.floor(Math.random()*H.length)]}</span>`).join('');if(done>=DQ.length)clearInterval(dqTimer)},30)}
 
 /* chain */
 let chT=[];function chain(){chT.forEach(clearTimeout);const ds=[...document.querySelectorAll('#chain div')];ds.forEach(d=>d.classList.remove('lit','fin'));ds.forEach((d,i)=>chT.push(setTimeout(()=>{d.classList.add('lit');if(i===ds.length-1)d.classList.add('fin')},RM?0:500+i*520)))}
