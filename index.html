@@ -63,7 +63,7 @@ h3{font-size:clamp(18px,1.6vw,22px);font-weight:600;line-height:1.35}
 .node p{font-size:15px;color:var(--mute);line-height:1.55}
 .node.last h3{color:var(--acc)}
 /* decrypt */
-.q{font-size:clamp(32px,4.6vw,66px);line-height:1.18;letter-spacing:-.03em;font-weight:600;margin-top:18px;min-height:2.4em}
+.q{font-size:clamp(28px,3.8vw,56px);line-height:1.25;letter-spacing:-.03em;font-weight:600;margin-top:6px;min-height:2.5em}
 .q .sc{color:var(--acc)}
 /* chain */
 .chain{display:flex;flex-direction:column;gap:6px;margin-top:28px}
@@ -246,6 +246,7 @@ body:not(.dark) .prog i{background:var(--ink)}
  .th div,.asks div{grid-template-columns:minmax(0,1fr);gap:2px}
  .rings{max-width:320px}
  .hint{display:none}
+ .q br{display:none}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}.cover h1 span{opacity:1;filter:none;transform:none}}
 </style>
@@ -278,9 +279,9 @@ body:not(.dark) .prog i{background:var(--ink)}
 
 <section class="slide" data-hook="decrypt" aria-label="전환점">
  <div class="wrap">
-  <p class="lead rv" style="margin-top:0">AI 사전 상담은 좋은 주제였지만, 연구 방법이 어려웠고<br>무엇보다 내 질문이라는 느낌이 들지 않았습니다.</p>
-  <p class="q" id="dq" aria-label="말하지 않은 의미는 어떻게 전해지는가">&nbsp;</p>
-  <p class="small rv d4" style="margin-top:18px;max-width:40em">롤랑 바르트의 '신화'를 접하며 시작된 질문입니다. 소쉬르의 관계적 의미(같은 기호도 맥락에 따라 의미가 달라진다)를 연구의 방향으로 삼았습니다.</p>
+  <p class="sec rv">고민의 과정 1</p>
+  <p class="q" id="dq" aria-label="뷰티·의료 분야에서의 AI 사전 상담은 어떻게 고객을 위한 세심함이 되는가">&nbsp;</p>
+  <p class="lead rv d4" style="margin-top:22px">현장의 문제에서 시작된 좋은 주제였지만,<br>연구 방법이 어려웠고<br>무엇보다 내 주제라는 느낌이 들지 않았습니다.</p>
  </div>
 </section>
 
@@ -653,8 +654,8 @@ const cV=document.getElementById('cVal'),vx=cV.getContext('2d');let vT=0;
 function drawVal(dt){const[W,H]=fit(cV);vx.setTransform(DPR,0,0,DPR,0,0);vx.clearRect(0,0,W,H);vT+=RM?0:dt*.05;contours(vx,W,H,vT+40,{cell:10,sc:.006,levels:14,lw:1,col:'#E2B19C',alpha:.7})}
 
 /* decrypt */
-const dq=document.getElementById('dq'),DQ='말하지 않은 의미는 어떻게 전해지는가';let dqTimer;
-function decrypt(){clearInterval(dqTimer);if(RM){dq.textContent=DQ;return}let f=0;const H='가나다라마바사아자차카타파하결뜻함축기호맥락';dqTimer=setInterval(()=>{f++;const done=Math.floor(f/2.2);dq.innerHTML=[...DQ].map((c,i)=>i<done||c===' '?c:`<span class="sc">${H[Math.floor(Math.random()*H.length)]}</span>`).join('');if(done>=DQ.length)clearInterval(dqTimer)},45)}
+const dq=document.getElementById('dq'),DQ='뷰티·의료 분야에서의 AI 사전 상담은\n어떻게 고객을 위한 세심함이 되는가';let dqTimer;
+function decrypt(){clearInterval(dqTimer);if(RM){dq.innerHTML=DQ.replace('\n','<br>');return}let f=0;const H='가나다라마바사아자차카타파하결뜻함축기호맥락';dqTimer=setInterval(()=>{f++;const done=Math.floor(f/2.2);dq.innerHTML=[...DQ].map((c,i)=>c==='\n'?'<br>':i<done||c===' '||c==='·'?c:`<span class="sc">${H[Math.floor(Math.random()*H.length)]}</span>`).join('');if(done>=DQ.length)clearInterval(dqTimer)},45)}
 
 /* chain */
 let chT=[];function chain(){chT.forEach(clearTimeout);const ds=[...document.querySelectorAll('#chain div')];ds.forEach(d=>d.classList.remove('lit','fin'));ds.forEach((d,i)=>chT.push(setTimeout(()=>{d.classList.add('lit');if(i===ds.length-1)d.classList.add('fin')},RM?0:500+i*520)))}
