@@ -484,10 +484,11 @@ body:not(.dark) .prog i{background:var(--ink)}
  </div>
 </section>
 
-<section class="slide" data-bg="grain" data-hook="vp" aria-label="맺음">
+<section class="slide cover" data-bg="grain" aria-label="맺음">
  <div class="wrap">
-  <p class="vp" id="vp" aria-label="유형으로 시작해, 결로 완성하는 소통">유형으로 시작해,<br>결로 완성하는 소통</p>
-  <p class="small rv d3" style="margin-top:30px">감사합니다</p>
+  <h1 aria-label="유형 너머의 결"><span>유형</span> <span>너머의</span> <span class="acc">결</span></h1>
+  <p class="sub rv d3">AI 시대 세심한 소통에 대한 기호학적 연구</p>
+  <p class="meta rv d5">「AI가 먼저 듣고, 사람이 상담한다」 심화 · 연구 주제 탐구 과정<br>안이서 · 홍익대학교 국제디자인전문대학원 디지털미디어디자인</p>
  </div>
 </section>
 
@@ -636,7 +637,7 @@ const typed=document.getElementById('typed'),flip=document.getElementById('flip'
 function prompt(){clearInterval(ptI);clearTimeout(fT);flip.classList.remove('go');typed.textContent='';fT=setTimeout(()=>flip.classList.add('go'),RM?0:1100);if(RM){typed.textContent=PT;return}let n=0;setTimeout(()=>{ptI=setInterval(()=>{typed.textContent=PT.slice(0,++n);if(n>=PT.length)clearInterval(ptI)},70)},900)}
 
 /* variable proximity */
-const vp=document.getElementById('vp');vp.innerHTML=vp.innerHTML.split('<br>').map(l=>[...l].map(c=>c===' '?' ':`<span>${c}</span>`).join('')).join('<br>');
+const vp=document.getElementById('vp')||document.createElement('p');vp.innerHTML=vp.innerHTML.split('<br>').map(l=>[...l].map(c=>c===' '?' ':`<span>${c}</span>`).join('')).join('<br>');
 const vps=[...vp.querySelectorAll('span')];let vpAuto=0;
 function vpAt(x,y){vps.forEach(s=>{const r=s.getBoundingClientRect();const d=Math.hypot(r.left+r.width/2-x,r.top+r.height/2-y);s.style.fontWeight=Math.round(lerp(800,250,clamp(d/260,0,1)))})}
 addEventListener('pointermove',e=>{if(cur===slides.length-1){vpAuto=-1;vpAt(e.clientX,e.clientY)}});
