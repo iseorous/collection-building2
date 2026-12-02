@@ -201,13 +201,12 @@ h3{font-size:clamp(18px,1.6vw,22px);font-weight:600;line-height:1.35}
 .weave span{transition:color .8s}
 .on .weave span{animation:kwc .9s forwards}
 .on .weave .k1{animation-delay:.6s}.on .weave .k3{animation-delay:1.3s}.on .weave .k2{animation-delay:2s}
-.weave .k1,.weave .k2{--c:var(--acc)}.weave .k3{--c:var(--ink);background:linear-gradient(var(--ink),var(--ink)) no-repeat 0 96%/0% .06em}
-.on .weave .k3{transition:background-size .8s cubic-bezier(.2,.7,.2,1) 1.3s;background-size:100% .06em}
+.weave .k1,.weave .k2{--c:var(--acc)}.weave .k3{--c:var(--ink);font-weight:600}
 @keyframes kwc{to{color:var(--c)}}
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(28px,6vh,60px);max-width:900px}
 .trio p{border-top:2px solid var(--ink);padding-top:12px;font-size:16px;color:var(--body)}
 .trio b{display:block;font-size:22px;margin-bottom:4px}
-.trio .c1,.trio .c2{color:var(--acc)}.trio .c3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}
+.trio .c1,.trio .c2{color:var(--acc)}
 .biz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
 .biz .card h3{font-size:clamp(18px,1.6vw,22px);margin:0}
 .biz .card p{margin-top:10px}
